@@ -1,0 +1,201 @@
+{
+	"info": {
+		"_postman_id": "406899ef-8f63-44ef-9eb4-b42d06bc901b",
+		"name": "CRUD Barberia Servicios - CON IMÁGENES",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "13395433"
+	},
+	"item": [
+		{
+			"name": "1. Listar categorías",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/categorias",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "5000",
+					"path": ["api", "categorias"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2. Listar servicios",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/servicios",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "5000",
+					"path": ["api", "servicios"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3. Consultar servicio por ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/servicios/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "5000",
+					"path": ["api", "servicios", "1"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "4. Crear servicio CON IMAGEN",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\": \"Corte Premium con Diseño\",\n    \"descripcion\": \"Corte con técnicas avanzadas, diseño personalizado y productos premium\",\n    \"precio\": 40000,\n    \"duracionMinutos\": 75,\n    \"estado\": true,\n    \"imagenUrl\": \"https://ejemplo.com/corte-premium.jpg\",\n    \"objCategoria\": {\n        \"id\": 1\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/servicios",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "5000",
+					"path": ["api", "servicios"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5. Actualizar servicio CON IMAGEN",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\": \"Corte Clásico Mejorado\",\n    \"descripcion\": \"Corte tradicional mejorado con nuevas técnicas y acabado premium\",\n    \"precio\": 30000,\n    \"duracionMinutos\": 55,\n    \"estado\": true,\n    \"imagenUrl\": \"https://ejemplo.com/corte-clasico-mejorado.jpg\",\n    \"objCategoria\": {\n        \"id\": 1\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/servicios/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "5000",
+					"path": ["api", "servicios", "1"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6. Eliminar servicio",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/servicios/5",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "5000",
+					"path": ["api", "servicios", "5"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "7. Listar servicios por categoría",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/servicios/categoria/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "5000",
+					"path": ["api", "servicios", "categoria", "1"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "8. Crear servicio SIN IMAGEN (opcional)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\": \"Afeitado Clásico\",\n    \"descripcion\": \"Afeitado tradicional con navaja y productos clásicos\",\n    \"precio\": 18000,\n    \"duracionMinutos\": 25,\n    \"estado\": true,\n    \"objCategoria\": {\n        \"id\": 2\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/servicios",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "5000",
+					"path": ["api", "servicios"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "9. Validación - Crear servicio con datos inválidos",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\": \"\",\n    \"descripcion\": \"\",\n    \"precio\": -100,\n    \"duracionMinutos\": -10,\n    \"objCategoria\": {}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/servicios",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "5000",
+					"path": ["api", "servicios"]
+				}
+			},
+			"response": []
+		}
+	]
+}

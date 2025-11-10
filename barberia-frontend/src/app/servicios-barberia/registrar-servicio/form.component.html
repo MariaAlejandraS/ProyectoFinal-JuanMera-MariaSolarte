@@ -1,0 +1,186 @@
+<div class="form-container">
+  <div class="container">
+    <div class="form-card">
+      <div class="form-header">
+        <h1 class="form-title">{{ titulo }}</h1>
+        <button class="btn-back" routerLink="/servicios">
+          <i class="fas fa-arrow-left"></i> Volver
+        </button>
+      </div>
+
+      <form (ngSubmit)="registrarServicio()" class="servicio-form" #servicioForm="ngForm">
+        <div class="form-group">
+          <label for="nombre" class="form-label">Nombre del Servicio *</label>
+          <input 
+            type="text" 
+            id="nombre" 
+            name="nombre" 
+            [(ngModel)]="servicio.nombre" 
+            class="form-control"
+            placeholder="Ej: Corte Clásico, Arreglo de Barba..."
+            required
+            #nombreInput="ngModel">
+          <div *ngIf="submitted && nombreInput.invalid" class="error-message">
+            El nombre es requerido
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="descripcion" class="form-label">Descripción</label>
+          <textarea 
+            id="descripcion" 
+            name="descripcion" 
+            [(ngModel)]="servicio.descripcion" 
+            class="form-control textarea"
+            placeholder="Describe el servicio..."
+            rows="3"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="precio" class="form-label">Precio *</label>
+            <input 
+              type="number" 
+              id="precio" 
+              name="precio" 
+              [(ngModel)]="servicio.precio" 
+              class="form-control"
+              placeholder="0"
+              min="0"
+              step="1000"
+              required
+              #precioInput="ngModel">
+            <div *ngIf="submitted && precioInput.invalid" class="error-message">
+              El precio es requerido y debe ser mayor a 0
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="duracion" class="form-label">Duración (minutos) *</label>
+            <input 
+              type="number" 
+              id="duracion" 
+              name="duracion" 
+              [(ngModel)]="servicio.duracionMinutos" 
+              class="form-control"
+              placeholder="0"
+              min="15"
+              step="5"
+              required
+              #duracionInput="ngModel">
+            <div *ngIf="submitted && duracionInput.invalid" class="error-message">
+              La duración es requerida (mínimo 15 minutos)
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="categoria" class="form-label">Categoría *</label>
+          <select 
+            id="categoria" 
+            name="categoria" 
+            [(ngModel)]="servicio.objCategoria" 
+            class="form-control"
+            required
+            #categoriaInput="ngModel">
+            <option [ngValue]="null" disabled>Seleccione una categoría</option>
+            <option *ngFor="let categoria of categorias" [ngValue]="categoria">
+              {{ categoria.nombreCategoria }}
+            </option>
+          </select>
+          <div *ngIf="submitted && !servicio.objCategoria" class="error-message">
+            La categoría es requerida
+          </div>
+        </div>
+
+        <!-- CAMPO DE IMAGEN MEJORADO -->
+        <div class="form-group">
+          <label class="form-label">Imagen del Servicio</label>
+          
+          <!-- Input para URL -->
+          <div class="image-url-section">
+            <label for="imagenUrl" class="form-label">URL de Imagen</label>
+            <input 
+              type="url" 
+              id="imagenUrl" 
+              name="imagenUrl" 
+              [(ngModel)]="servicio.imagenUrl" 
+              class="form-control"
+              placeholder="https://ejemplo.com/imagen.jpg"
+              (blur)="onUrlChange()">
+            <small class="form-text">Ingresa una URL de imagen o sube un archivo</small>
+          </div>
+
+          <!-- Separador -->
+          <div class="separator">
+            <span>O</span>
+          </div>
+
+          <!-- Input para subir archivo -->
+          <div class="file-upload-section">
+            <label for="imagenFile" class="form-label">Subir Imagen</label>
+            <div class="file-input-container">
+              <input 
+                type="file" 
+                id="imagenFile" 
+                name="imagenFile" 
+                (change)="onFileSelected($event)"
+                accept="image/*"
+                class="file-input">
+              <label for="imagenFile" class="file-label">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>{{ selectedFile ? selectedFile.name : 'Seleccionar archivo' }}</span>
+              </label>
+            </div>
+            <small class="form-text">Formatos: JPG, PNG, JPEG (Máx. 2MB)</small>
+          </div>
+
+          <!-- Previsualización -->
+          <div class="image-preview" *ngIf="imagePreview">
+            <h4>Vista previa:</h4>
+            <img [src]="imagePreview" alt="Vista previa" class="preview-image">
+            <button type="button" class="btn-remove-preview" (click)="removePreview()">
+              <i class="fas fa-times"></i> Quitar imagen
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Estado del Servicio *</label>
+          <div class="estado-container">
+            <label class="radio-label">
+              <input 
+                type="radio" 
+                name="estado" 
+                [value]="true" 
+                [(ngModel)]="servicio.estado"
+                class="radio-input"
+                required>
+              <span class="radio-custom"></span>
+              Disponible
+            </label>
+            <label class="radio-label">
+              <input 
+                type="radio" 
+                name="estado" 
+                [value]="false" 
+                [(ngModel)]="servicio.estado"
+                class="radio-input">
+              <span class="radio-custom"></span>
+              No Disponible
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-save"></i> Registrar Servicio
+          </button>
+          <button type="button" class="btn-cancel" routerLink="/servicios">
+            <i class="fas fa-times"></i> Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="servicios-container">
+  <div class="container">
+    <div class="header-section">
+      <h1 class="page-title">{{ titulo }}</h1>
+      <button class="btn-primary" routerLink="/registrar">
+        <i class="fas fa-plus"></i> Registrar Nuevo Servicio
+      </button>
+    </div>
+
+    <div class="table-container">
+      <table class="servicios-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Estado</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Duración</th>
+            <th>Opciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let servicio of servicios">
+            <td class="servicio-nombre">{{ servicio.nombre }}</td>
+            <td>
+              <span [class]="getEstadoClass(servicio.estado)" class="estado-badge">
+                {{ getEstadoText(servicio.estado) }}
+              </span>
+            </td>
+            <td class="categoria-nombre">{{ servicio.objCategoria?.nombreCategoria }}</td>
+            <td class="precio">${{ servicio.precio | number }}</td>
+            <td class="duracion">{{ servicio.duracionMinutos }} min</td>
+            <td class="opciones">
+              <button class="btn-editar" [routerLink]="['/actualizar', servicio.id]">
+                <i class="fas fa-edit"></i> Editar
+              </button>
+              <button class="btn-eliminar" (click)="eliminarServicio(servicio)">
+                <i class="fas fa-trash"></i> Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div *ngIf="servicios.length === 0" class="no-data">
+        <p>No hay servicios registrados</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+.construccion-container {
+  min-height: 80vh;
+  /*background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);*/
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.construccion-content {
+  text-align: center;
+  background: #2d2d2d;
+  padding: 3rem;
+  border-radius: 16px;
+  border: 1px solid #444;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  max-width: 500px;
+  width: 100%;
+}
+
+.construccion-icon {
+  font-size: 4rem;
+  color: #d4af37;
+  margin-bottom: 1.5rem;
+}
+
+.construccion-title {
+  color: #d4af37;
+  font-size: 2.5rem;
+  margin: 0 0 1rem 0;
+  font-weight: 300;
+}
+
+.construccion-message {
+  color: #e0e0e0;
+  font-size: 1.3rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: 500;
+}
+
+.construccion-submessage {
+  color: #999;
+  font-size: 1rem;
+  margin: 0 0 2rem 0;
+}
+
+.btn-volver {
+  background: #d4af37;
+  color: #1a1a1a;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.btn-volver:hover {
+  background: #b8941f;
+  transform: translateY(-2px);
+}

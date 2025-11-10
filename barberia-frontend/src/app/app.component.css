@@ -1,0 +1,13 @@
+/* Contenedor principal de toda la app */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: transparent !important;
+}
+
+/* Contenido principal */
+.main-content {
+  flex: 1;
+  background: transparent !important;
+}

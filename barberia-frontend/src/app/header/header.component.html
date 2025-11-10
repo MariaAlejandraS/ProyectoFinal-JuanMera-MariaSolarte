@@ -1,0 +1,30 @@
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo-section">
+        <h1 class="logo">Barbería Elite</h1>
+        <p class="slogan">{{ fraseTienda }}</p>
+      </div>
+      
+      <!-- Botón hamburguesa para móvil -->
+      <button class="hamburger-btn" (click)="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <nav class="nav-section" [class.active]="menuActive">
+        <ul class="nav-menu">
+          <li><a routerLink="/servicios" class="nav-link" (click)="closeMenu()">Inicio</a></li>
+          <li><a routerLink="/servicios" class="nav-link" (click)="closeMenu()">Servicios</a></li>
+          <li><a routerLink="/categorias" class="nav-link" (click)="closeMenu()">Categorías</a></li>
+          <li><a routerLink="/registrar" class="nav-link" (click)="closeMenu()">Registrar</a></li>
+          <li><a routerLink="/ofertas" class="nav-link" (click)="closeMenu()">Ofertas</a></li>
+          <li><a routerLink="/cupones" class="nav-link" (click)="closeMenu()">Cupones</a></li>
+          <li><a routerLink="/ayuda" class="nav-link" (click)="closeMenu()">Ayuda</a></li>
+        </ul>
+        <div class="auth-section">
+          <button class="login-btn">Iniciar Sesión</button>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>

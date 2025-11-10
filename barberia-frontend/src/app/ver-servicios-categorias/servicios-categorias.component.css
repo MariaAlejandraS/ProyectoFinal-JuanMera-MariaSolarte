@@ -1,0 +1,260 @@
+.categorias-container {
+  min-height: 80vh;
+  padding: 2rem 0;
+}
+
+.page-header { 
+  text-align: center; 
+  margin-bottom: 2rem; 
+}
+
+.page-title { 
+  color: #d4af37; 
+  font-size: 2.2rem; 
+  margin-bottom: 0.5rem; 
+}
+
+.page-subtitle { 
+  color: #ccc; 
+  font-size: 1rem; 
+}
+
+/* LAYOUT PRINCIPAL - RESPONSIVO SEGÚN RÚBRICA */
+.layout-sidebar-main {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* DISPOSITIVOS MUY PEQUEÑOS (<576px) */
+.layout-sidebar-main {
+  grid-template-columns: 1fr;
+}
+
+/* DISPOSITIVOS PEQUEÑOS (≥576px) */
+@media (min-width: 576px) {
+  .layout-sidebar-main {
+    grid-template-columns: 2fr 10fr;
+  }
+}
+
+/* DISPOSITIVOS MEDIANOS (≥768px) */
+@media (min-width: 768px) {
+  .layout-sidebar-main {
+    grid-template-columns: 4fr 8fr;
+  }
+}
+
+/* BARRA LATERAL */
+.sidebar {
+  background: #1e1e1e;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid #333;
+  height: fit-content;
+}
+
+.sidebar-title { 
+  color: #d4af37; 
+  margin-bottom: 1rem; 
+  text-align: center; 
+}
+
+.categorias-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.categoria-btn {
+  background: transparent;
+  color: #e0e0e0;
+  border: 2px solid #444;
+  padding: 0.7rem 1rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.categoria-btn:hover { 
+  border-color: #d4af37; 
+  color: #d4af37; 
+}
+
+.categoria-btn.active { 
+  background: #d4af37; 
+  color: #1a1a1a; 
+  border-color: #d4af37; 
+}
+
+/* SECCIÓN PRODUCTOS */
+.productos-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.filtro-activo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2d2d2d;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  border-left: 4px solid #d4af37;
+}
+
+.btn-quitar-filtro {
+  background: transparent;
+  color: #999;
+  border: 1px solid #666;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-quitar-filtro:hover {
+  background: #666;
+  color: white;
+}
+
+/* GRID DE SERVICIOS - RESPONSIVO EXACTO */
+.servicios-grid {
+  display: grid;
+  gap: 1.2rem;
+  width: 100%;
+}
+
+/* DISPOSITIVOS MUY PEQUEÑOS (<576px) - 1 columna */
+.servicios-grid {
+  grid-template-columns: 1fr;
+}
+
+/* DISPOSITIVOS PEQUEÑOS (≥576px) - 3 columnas */
+@media (min-width: 576px) {
+  .servicios-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* DISPOSITIVOS MEDIANOS (≥768px) - 4 columnas */
+@media (min-width: 768px) {
+  .servicios-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* DISPOSITIVOS GRANDES (≥992px) - 6 columnas */
+@media (min-width: 992px) {
+  .servicios-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* TARJETA DE SERVICIO */
+.servicio-card {
+  background: #2d2d2d;
+  border-radius: 12px;
+  padding: 1.2rem;
+  border: 1px solid #444;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.servicio-card:hover {
+  transform: translateY(-4px);
+  border-color: #d4af37;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+}
+
+.servicio-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: flex-start; 
+  margin-bottom: 0.8rem; 
+  gap: 0.5rem;
+}
+
+.servicio-nombre { 
+  color: #fff; 
+  margin: 0; 
+  font-weight: 600; 
+  flex: 1;
+  font-size: 1.1rem;
+}
+
+.estado-badge { 
+  padding: 0.3rem 0.8rem; 
+  border-radius: 14px; 
+  font-weight: 600; 
+  font-size: 0.75rem; 
+  white-space: nowrap;
+}
+
+.estado-disponible { 
+  background: rgba(76,175,80,0.15); 
+  color: #4CAF50; 
+  border: 1px solid #4CAF50; 
+}
+
+.estado-no-disponible { 
+  background: rgba(244,67,54,0.15); 
+  color: #F44336; 
+  border: 1px solid #F44336; 
+}
+
+.servicio-descripcion { 
+  color: #ccc; 
+  margin-bottom: 1rem; 
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-clamp: 3;
+  max-height: 4.2em;
+  line-height: 1.4;
+}
+
+.servicio-imagen {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border: 1px solid #444;
+}
+
+.servicio-info { 
+  display: flex; 
+  gap: 1rem; 
+  color: #999; 
+  font-size: 0.85rem; 
+  margin-bottom: 1rem; 
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.servicio-precio { 
+  text-align: right; 
+  border-top: 1px solid #444; 
+  padding-top: 0.8rem; 
+  color: #d4af37; 
+  font-weight: 700; 
+  font-size: 1.1rem; 
+  margin-top: auto;
+}
+
+.no-resultados {
+  text-align: center;
+  padding: 3rem;
+  color: #999;
+}

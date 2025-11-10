@@ -1,0 +1,76 @@
+<div class="categorias-container">
+  <div class="container">
+    <div class="page-header">
+      <h1 class="page-title">Nuestros Servicios</h1>
+      <p class="page-subtitle">Descubre todos los servicios que ofrecemos en nuestra barbería</p>
+    </div>
+
+    <div class="layout-sidebar-main">
+      <aside class="sidebar">
+        <h3 class="sidebar-title">Categorías</h3>
+        <nav class="categorias-nav">
+          <button class="categoria-btn" [class.active]="!categoriaSeleccionada" (click)="quitarFiltro()">
+            Todos los Servicios
+          </button>
+          <button *ngFor="let categoria of categorias" class="categoria-btn"
+            [class.active]="categoriaSeleccionada?.id === categoria.id" (click)="seleccionarCategoria(categoria)">
+            {{ categoria.nombreCategoria }}
+          </button>
+        </nav>
+      </aside>
+
+      <section class="productos-section">
+        <div *ngIf="categoriaSeleccionada" class="filtro-activo">
+          <span>Mostrando servicios de: <strong>{{ categoriaSeleccionada.nombreCategoria }}</strong></span>
+          <button class="btn-quitar-filtro" (click)="quitarFiltro()">
+            <i class="fas fa-times"></i> Quitar filtro
+          </button>
+        </div>
+
+        <div *ngIf="cargando" class="no-resultados">
+          <i class="fas fa-spinner fa-spin"></i>
+          <h3>Cargando servicios...</h3>
+        </div>
+
+        <div *ngIf="!cargando" class="servicios-grid">
+          <div *ngFor="let servicio of serviciosFiltrados" class="servicio-card">
+            <div class="servicio-header">
+              <h3 class="servicio-nombre">{{ servicio.nombre }}</h3>
+              <span [ngClass]="getEstadoClass(servicio.estado)" class="estado-badge">
+                {{ getEstadoText(servicio.estado) }}
+              </span>
+            </div>
+
+            <p class="servicio-descripcion">{{ servicio.descripcion }}</p>
+
+            <img [src]="servicio.imagenUrl || getImagen(servicio.nombre)" 
+                 [alt]="servicio.nombre" 
+                 class="servicio-imagen"
+                 (error)="onImageError(servicio)">
+
+            <div class="servicio-info">
+              <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <span>{{ servicio.duracionMinutos }} min</span>
+              </div>
+              <div class="info-item">
+                <i class="fas fa-tag"></i>
+                <span>{{ servicio.objCategoria?.nombreCategoria }}</span>
+              </div>
+            </div>
+
+            <div class="servicio-precio">
+              ${{ servicio.precio | number }}
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="!cargando && serviciosFiltrados.length === 0" class="no-resultados">
+          <i class="fas fa-search"></i>
+          <h3>No se encontraron servicios</h3>
+          <p>No hay servicios disponibles en esta categoría</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
